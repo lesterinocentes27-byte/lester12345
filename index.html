@@ -126,20 +126,6 @@ a,button,summary,[data-go]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .facts dt{color:var(--cy);font-weight:600;margin-bottom:.25em}
 .facts dd{margin:0}
 @media (max-width:600px){.prof{grid-template-columns:1fr;justify-items:start}.avatar{width:120px;height:120px;font-size:2.3rem}}
-
-.prof{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;gap:30px;align-items:center}
-.badge{display:inline-block;font:600 .85rem ui-monospace,Consolas,monospace;color:var(--cy);background:rgba(242,193,78,.1);border:1px solid var(--cy);border-radius:999px;padding:7px 16px;margin-bottom:14px}
-.pname{font-size:clamp(1.9rem,5vw,2.9rem)!important;font-weight:800;margin:0 0 .15em!important;background:linear-gradient(90deg,#fff,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent!important}
-.headline{font-size:1.2rem;font-weight:600;color:var(--txt);margin-bottom:.7em}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.chip2{display:inline-flex;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--txt);text-decoration:none;font-size:.95rem;overflow-wrap:anywhere;transition:border-color .15s,color .15s,transform .15s}
-a.chip2:hover,a.chip2:focus-visible{border-color:var(--cy);color:var(--cy);transform:translateY(-2px)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.btn{display:inline-block;border-radius:12px;padding:13px 22px;font-weight:700;text-decoration:none;color:var(--txt);background:var(--bg2);border:1px solid var(--line);transition:border-color .15s,transform .15s}
-.btn:hover,.btn:focus-visible{border-color:var(--cy);transform:translateY(-2px)}
-.btn.pri{background:linear-gradient(135deg,#800000,#c9962b);border-color:transparent;box-shadow:0 8px 24px rgba(242,193,78,.22)}
-.avatar:has(img) .ini{display:none}
-@media (max-width:600px){.prof{padding:20px}}
 </style>
 </head>
 <body id="top">
@@ -160,11 +146,13 @@ a.chip2:hover,a.chip2:focus-visible{border-color:var(--cy);color:var(--cy);trans
 <section id="profile"><div class="wrap">
 <h2>ABOUT ME</h2>
 <div class="prof">
-<div class="avatar"><span class="ini" aria-hidden="true">LI</span>
+<div class="avatar">
   <img src="profile.png" alt="Lester Tupan Inocentes">
 </div>
 <div>
-</div>
+<h3 style="font-size:1.5rem;margin-bottom:.2em">LESTER TUPAN INOCENTES</h3>
+<p style="color:var(--cy);margin-bottom:.6em">BSIT GRADUATE | ASPIRING CYBERSECURITY SPECIALIST</p>
+<p>I am from Mandaluyong City, Philippines. I graduated with a Bachelor of Science in Information Technology from the Polytechnic University of the Philippines. I currently work in administrative and accounting support, where I handle financial records and confidential documents every day. I am now building my path toward a career in cybersecurity.</p>
 </div></div>
 <dl class="facts">
 <div class="card"><dt>BASED IN</dt><dd>Mandaluyong City, Philippines</dd></div>
@@ -342,7 +330,6 @@ tp.addEventListener('click',function(e){e.preventDefault();cyberGo(document.body
 
 /* profile photo: click to view the whole picture */
 var av=document.querySelector('.avatar'),lb=document.getElementById('lb');
-var pi=av.querySelector('img');if(pi){pi.addEventListener('error',function(){pi.remove()});if(pi.complete&&pi.naturalWidth===0)pi.remove();}
 av.addEventListener('click',function(){var im=av.querySelector('img');if(!im)return;lb.querySelector('img').src=im.src;lb.classList.add('on')});
 lb.addEventListener('click',function(){lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
@@ -372,7 +359,6 @@ pt.addEventListener('click',function(){po=!po;pl.forEach(function(d){d.open=po})
 /* active nav link + stage tracking */
 var links=[].slice.call(document.querySelectorAll('nav a'));
 links.forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();cyberGo(t,a.textContent)})});
-document.querySelectorAll('a.btn[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();cyberGo(t,a.getAttribute('data-label')||'section')})});
 if('IntersectionObserver' in window){
  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
